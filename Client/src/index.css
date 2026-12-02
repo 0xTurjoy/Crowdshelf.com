@@ -1,0 +1,96 @@
+@import "tailwindcss";
+@plugin "daisyui";
+
+:root {
+  --bg: #F5F3EC;
+  --surface: #FCFBF7;
+  --surface-alt: #EAE6DA;
+  --primary: #3B593F;
+  --primary-hover: #2E4731;
+  --primary-fg: #FFFFFF;
+  --accent: #D95D39;
+  --accent-hover: #C04D2B;
+  --tint: #E6ECE4;
+  --text: #222621;
+  --muted: #666C63;
+  --border: #DED9CA;
+  --footer-bg: #212922;
+  --footer-fg: #EAECE7;
+  --shadow-card: 0 6px 20px -10px rgba(59, 89, 63, 0.12);
+  --ring-primary: rgba(59, 89, 63, 0.16);
+
+  /* DaisyUI semantic token overrides */
+  --color-base-100: #FCFBF7;
+  --color-base-200: #F5F3EC;
+  --color-base-300: #EAE6DA;
+  --color-base-content: #222621;
+  --color-primary-content: #FFFFFF;
+  --color-accent-content: #FFFFFF;
+}
+
+@theme {
+  --color-oat: var(--bg);
+  --color-warm-white: var(--surface);
+  --color-soft-stone: var(--surface-alt);
+  --color-matcha: var(--primary);
+  --color-matcha-hover: var(--primary-hover);
+  --color-persimmon: var(--accent);
+  --color-persimmon-hover: var(--accent-hover);
+  --color-pale-sage: var(--tint);
+  --color-moss: var(--text);
+  --color-olive: var(--muted);
+  --color-warm-stone: var(--border);
+  --color-forest: var(--footer-bg);
+  --color-forest-ink: var(--footer-fg);
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-heading: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --shadow-matcha: var(--shadow-card);
+}
+
+@layer base {
+  html,
+  body {
+    background-color: var(--bg);
+    color: var(--text);
+    font-family: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+    color: var(--text);
+  }
+
+  input::placeholder,
+  textarea::placeholder {
+    color: var(--muted);
+  }
+
+  input:-webkit-autofill,
+  input:-webkit-autofill:hover,
+  input:-webkit-autofill:focus,
+  textarea:-webkit-autofill,
+  select:-webkit-autofill {
+    -webkit-box-shadow: 0 0 0 1000px var(--surface) inset;
+    -webkit-text-fill-color: var(--text);
+    transition: background-color 5000s ease-in-out 0s;
+  }
+
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 4px var(--ring-primary);
+  }
+
+  button:focus-visible,
+  a:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
+  }
+}

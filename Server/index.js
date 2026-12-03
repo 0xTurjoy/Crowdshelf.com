@@ -75,11 +75,16 @@ app.get("/", (req, res) => {
   res.send("CrowdShelf API is running");
 });
 
+let dbReady = false;
+let dbError = null;
+
 app.get("/health", (req, res) => {
   res.status(200).send({
     ok: true,
     service: "crowdshelf-api",
     env: process.env.NODE_ENV || "development",
+    dbReady,
+    ...(dbError ? { dbError } : {}),
   });
 });
 
@@ -99,17 +104,18 @@ app.use((error, req, res, next) => {
 /* =====================
    SERVER + DB CONNECT
 ===================== */
-async function startServer() {
-  try {
-    await client.connect();
+app.listen(port, () => {
+  console.log(`CrowdShelf API running on port ${port}`);
+});
+
+client
+  .connect()
+  .then(() => {
+    dbReady = true;
+    dbError = null;
     console.log("MongoDB connected successfully");
-
-    app.listen(port, () => {
-      console.log(`CrowdShelf API running on port ${port}`);
-    });
-  } catch (error) {
-    console.error("Server start failed:", error);
-  }
-}
-
-startServer();
+  })
+  .catch((error) => {
+    dbError = error?.message || "MongoDB connection failed";
+    console.error("MongoDB connection failed:", error);
+  });

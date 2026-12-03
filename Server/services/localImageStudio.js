@@ -2,19 +2,35 @@ const path = require("path");
 const { pathToFileURL } = require("url");
 const { createRequire } = require("module");
 
-const reqFromImgly = createRequire(
-  path.resolve(__dirname, "..", "node_modules", "@imgly", "background-removal-node", "package.json")
-);
-const sharp = reqFromImgly("sharp");
-
-const PUBLIC_PATH = pathToFileURL(
-  path.resolve(__dirname, "..", "node_modules", "@imgly", "background-removal-node", "dist") +
-    path.sep
-).href;
-
-const getRemoveBackgroundFn = async () => {
-  const mod = await import("@imgly/background-removal-node");
-  return mod.removeBackground;
+const getStudioTools = async () => {
+  try {
+    const imglyPkg = path.resolve(
+      __dirname,
+      "..",
+      "node_modules",
+      "@imgly",
+      "background-removal-node",
+      "package.json"
+    );
+    const reqFromImgly = createRequire(imglyPkg);
+    const sharp = reqFromImgly("sharp");
+    const publicPath = pathToFileURL(
+      path.resolve(
+        __dirname,
+        "..",
+        "node_modules",
+        "@imgly",
+        "background-removal-node",
+        "dist"
+      ) + path.sep
+    ).href;
+    const mod = await import("@imgly/background-removal-node");
+    return { sharp, removeBackground: mod.removeBackground, publicPath };
+  } catch (error) {
+    throw new Error(
+      `Local background-removal studio unavailable on this server (${error.message})`
+    );
+  }
 };
 
 const createContactShadowSvg = (width = 520, height = 56) =>
@@ -31,7 +47,7 @@ const createContactShadowSvg = (width = 520, height = 56) =>
     </svg>`
   );
 
-const composeOnWhiteStudio = async (foregroundPng) => {
+const composeOnWhiteStudio = async (foregroundPng, sharp) => {
   const meta = await sharp(foregroundPng).metadata();
   const fgWidth = meta.width || 600;
   const fgHeight = meta.height || 600;
@@ -82,9 +98,9 @@ const composeOnWhiteStudio = async (foregroundPng) => {
  * Free local background cleanup using @imgly/background-removal-node + sharp.
  */
 const localCleanBackground = async ({ buffer, mimeType = "image/png" }) => {
-  const removeBackground = await getRemoveBackgroundFn();
+  const { sharp, removeBackground, publicPath } = await getStudioTools();
   const blob = await removeBackground(new Blob([buffer], { type: mimeType }), {
-    publicPath: PUBLIC_PATH,
+    publicPath,
   });
 
   const rawCutout = Buffer.from(await blob.arrayBuffer());
@@ -103,7 +119,7 @@ const localCleanBackground = async ({ buffer, mimeType = "image/png" }) => {
       .toBuffer();
   }
 
-  return composeOnWhiteStudio(trimmed);
+  return composeOnWhiteStudio(trimmed, sharp);
 };
 
 module.exports = {

@@ -12,6 +12,7 @@ import {
   EmailAuthProvider,
   reauthenticateWithCredential,
   updatePassword,
+  verifyBeforeUpdateEmail,
   sendPasswordResetEmail,
 } from "firebase/auth";
 import axios from "axios";
@@ -71,11 +72,28 @@ const AuthProviders = ({ children }) => {
   };
 
   // Update Firebase profile (name & photo)
-  const updateUserProfile = (name, photoURL = null) => {
-    return updateProfile(auth.currentUser, {
+  const updateUserProfile = async (name, photoURL = null) => {
+    if (!auth.currentUser) return;
+    await updateProfile(auth.currentUser, {
       displayName: name,
-      photoURL,
+      photoURL: photoURL || "",
     });
+    setUser({ ...auth.currentUser });
+  };
+
+  /* =====================
+     CHANGE EMAIL (while logged in)
+  ===================== */
+  const changeUserEmail = async (currentPassword, newEmail) => {
+    if (!auth.currentUser?.email) {
+      throw new Error("No logged-in user found");
+    }
+    const credential = EmailAuthProvider.credential(
+      auth.currentUser.email,
+      currentPassword
+    );
+    await reauthenticateWithCredential(auth.currentUser, credential);
+    await verifyBeforeUpdateEmail(auth.currentUser, newEmail);
   };
 
   /* =====================
@@ -182,6 +200,7 @@ const AuthProviders = ({ children }) => {
     signInWithGoogle,
     logOut,
     updateUserProfile,
+    changeUserEmail,
     resetPasswordByEmail,
     changeUserPassword,
   };

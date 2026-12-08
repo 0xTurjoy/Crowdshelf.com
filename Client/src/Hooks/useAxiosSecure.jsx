@@ -7,6 +7,7 @@ import API_BASE_URL from '../config/apiBase'
 export const axiosSecure = axios.create({
   baseURL: API_BASE_URL,
   withCredentials: true,
+  timeout: 20000,
 })
 
 const useAxiosSecure = () => {

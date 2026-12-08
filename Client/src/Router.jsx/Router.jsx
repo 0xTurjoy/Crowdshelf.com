@@ -40,6 +40,7 @@ import About from "../Pages/About/About";
 import ForgotPassword from "../Authentication/ForgotPassword";
 import Outlets from "../Pages/Outlets/Outlets";
 import Error from "../Pages/Error/Error";
+import CustomerProfile from "../Pages/Profile/CustomerProfile";
 
 export const router = createBrowserRouter([
   {
@@ -121,6 +122,14 @@ export const router = createBrowserRouter([
         element: (
           <PrivateRoute>
             <MyOrders />
+          </PrivateRoute>
+        ),
+      },
+      {
+        path: "profile",
+        element: (
+          <PrivateRoute>
+            <CustomerProfile />
           </PrivateRoute>
         ),
       },

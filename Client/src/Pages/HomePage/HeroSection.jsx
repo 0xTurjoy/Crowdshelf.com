@@ -8,19 +8,26 @@ import {
   FaStar,
 } from "react-icons/fa";
 import { Link } from "react-router-dom";
-
-import Image1 from "../../assets/Images/image (1).jfif";
-import Image2 from "../../assets/Images/image (2).jfif";
-import Image3 from "../../assets/Images/image (3).jfif";
 import CampaignBannerSlot from "./CampaignBannerSlot";
 
-const DEFAULT_HERO_SLIDES = [
-  { _id: "default-1", imageUrl: Image1, title: "CrowdShelf Campaign 1", link: "" },
-  { _id: "default-2", imageUrl: Image2, title: "CrowdShelf Campaign 2", link: "" },
-  { _id: "default-3", imageUrl: Image3, title: "CrowdShelf Campaign 3", link: "" },
-];
-
 const HeroSection = () => {
+  const emptyHero = (
+    <div className="w-full aspect-[1476/522] rounded-xl border border-warm-stone bg-soft-stone/60 shadow-matcha flex flex-col items-center justify-center p-6 text-center">
+      <p className="text-xs font-semibold uppercase tracking-[0.2em] text-matcha">
+        CrowdShelf Storefront
+      </p>
+      <h2 className="mt-1.5 text-lg sm:text-2xl font-bold text-moss">
+        Curated Everyday Essentials
+      </h2>
+      <Link
+        to="/all-products"
+        className="mt-3 px-4 py-2 rounded-xl bg-matcha text-white text-xs sm:text-sm font-semibold hover:bg-matcha-hover transition-colors"
+      >
+        Explore Products
+      </Link>
+    </div>
+  );
+
   return (
     <div className="w-full p-2.5 sm:p-4">
       <div className="grid grid-cols-1 lg:grid-cols-12 xl:grid-cols-5 gap-3 sm:gap-4 items-stretch">
@@ -28,7 +35,7 @@ const HeroSection = () => {
         <div className="lg:col-span-9 xl:col-span-4">
           <CampaignBannerSlot
             spot="hero"
-            fallbackSlides={DEFAULT_HERO_SLIDES}
+            emptyContent={emptyHero}
             wrapperClassName=""
             boxClassName="aspect-[1476/522]"
             imageClassName="w-full h-full object-contain"

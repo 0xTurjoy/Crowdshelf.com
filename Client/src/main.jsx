@@ -17,16 +17,18 @@ createRoot(document.getElementById("root")).render(
        <div className="min-h-screen bg-oat text-moss">
         <RouterProvider router={router} />
 
-        {/* ✅ Toast Container (ONE TIME ONLY) */}
+        {/* ✅ Toast Container (Modern Matcha & Oat floating pill) */}
         <ToastContainer
-          position="top-center"
-          autoClose={3000}
+          position="bottom-right"
+          autoClose={2800}
           hideProgressBar={false}
           newestOnTop
           closeOnClick
           pauseOnHover
           draggable
           theme="light"
+          toastClassName="crowdshelf-toast"
+          progressClassName="crowdshelf-toast-progress"
         />
       </div>
      </QueryClientProvider>

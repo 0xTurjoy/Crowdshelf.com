@@ -360,6 +360,14 @@ const Navbar = () => {
                     ) : (
                       <>
                         <Link
+                          to="/profile"
+                          onClick={() => setProfileMenuOpen(false)}
+                          className="flex items-center gap-2.5 px-3 py-2 rounded-lg text-moss hover:bg-pale-sage hover:text-matcha transition-colors"
+                        >
+                          <FaUser className="text-xs text-matcha" />
+                          <span>My Profile</span>
+                        </Link>
+                        <Link
                           to="/cart"
                           onClick={() => setProfileMenuOpen(false)}
                           className="flex items-center gap-2.5 px-3 py-2 rounded-lg text-moss hover:bg-pale-sage hover:text-matcha transition-colors"

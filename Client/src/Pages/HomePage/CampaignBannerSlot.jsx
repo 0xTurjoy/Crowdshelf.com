@@ -6,9 +6,8 @@ import useAxiosPublic from "../../Hooks/useAxiosPublic";
 
 const CampaignBannerSlot = ({
   spot,
-  fallbackImage,
   fallbackAlt,
-  fallbackSlides,
+  emptyContent = null,
   wrapperClassName = "w-full my-4 sm:my-6 px-2.5 sm:px-4",
   boxClassName = "",
   imageClassName = "",
@@ -17,7 +16,7 @@ const CampaignBannerSlot = ({
   const navigate = useNavigate();
   const [current, setCurrent] = useState(0);
 
-  const { data: campaigns = [] } = useQuery({
+  const { data: campaigns = [], isLoading } = useQuery({
     queryKey: ["campaigns", spot],
     queryFn: async () => {
       const { data } = await axiosPublic.get(`/campaigns?spot=${spot}`);
@@ -26,17 +25,7 @@ const CampaignBannerSlot = ({
     staleTime: 60 * 1000,
   });
 
-  const defaults =
-    fallbackSlides || [
-      {
-        _id: `fallback-${spot}`,
-        imageUrl: fallbackImage,
-        title: fallbackAlt,
-        link: "",
-      },
-    ];
-
-  const slides = campaigns.length > 0 ? campaigns : defaults;
+  const slides = campaigns;
   const activeIndex = slides.length > 0 ? current % slides.length : 0;
 
   useEffect(() => {
@@ -55,6 +44,30 @@ const CampaignBannerSlot = ({
       navigate(link);
     }
   };
+
+  if (isLoading) {
+    const skeletonBox = (
+      <div
+        className={`w-full rounded-xl border border-warm-stone bg-soft-stone/70 animate-pulse ${
+          boxClassName || "aspect-[10/3] max-h-[340px]"
+        }`}
+      />
+    );
+    return wrapperClassName ? (
+      <div className={wrapperClassName}>{skeletonBox}</div>
+    ) : (
+      skeletonBox
+    );
+  }
+
+  if (slides.length === 0) {
+    if (!emptyContent) return null;
+    return wrapperClassName ? (
+      <div className={wrapperClassName}>{emptyContent}</div>
+    ) : (
+      emptyContent
+    );
+  }
 
   const isFluidSingle = !boxClassName && slides.length <= 1;
   const resolvedBoxClass = isFluidSingle
@@ -90,7 +103,7 @@ const CampaignBannerSlot = ({
             <img
               src={slide.imageUrl}
               alt={slide.title || fallbackAlt || `CrowdShelf Banner ${index + 1}`}
-              loading="lazy"
+              loading={spot === "hero" ? "eager" : "lazy"}
               className={resolvedImgClass}
             />
           </div>

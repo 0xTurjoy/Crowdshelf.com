@@ -94,3 +94,27 @@
     outline-offset: 2px;
   }
 }
+
+/* Modern Matcha & Oat Toast Notifications */
+.Toastify__toast.crowdshelf-toast {
+  background: rgba(252, 251, 247, 0.96);
+  backdrop-filter: blur(10px);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  box-shadow: 0 12px 30px -10px rgba(34, 38, 33, 0.18);
+  color: var(--text);
+  font-family: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  font-size: 0.875rem;
+  font-weight: 500;
+  padding: 12px 14px;
+}
+
+.Toastify__toast--success .Toastify__progress-bar.crowdshelf-toast-progress,
+.Toastify__toast--info .Toastify__progress-bar.crowdshelf-toast-progress {
+  background: var(--primary);
+}
+
+.Toastify__toast--error .Toastify__progress-bar.crowdshelf-toast-progress,
+.Toastify__toast--warning .Toastify__progress-bar.crowdshelf-toast-progress {
+  background: var(--accent);
+}

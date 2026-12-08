@@ -1,5 +1,6 @@
 const router = require("express").Router();
 const verifyToken = require("../middlewares/verifyToken");
+const verifyAdmin = require("../middlewares/verifyAdmin");
 
 const {
   addProduct,
@@ -17,8 +18,8 @@ const {
    PRODUCT ROUTES
 ===================== */
 
-// Add product
-router.post("/products", verifyToken, addProduct);
+// Add product (admin)
+router.post("/products", verifyToken, verifyAdmin, addProduct);
 
 // Get random products
 router.get("/all-products", getAllProductsRandom);
@@ -38,10 +39,10 @@ router.get("/categories", getCategories);
 // Get popular categories
 router.get("/popular-categories", getPopularCategories);
 
-// Update product
-router.put("/products/:id", verifyToken, updateProduct);
+// Update product (admin)
+router.put("/products/:id", verifyToken, verifyAdmin, updateProduct);
 
-// Delete product
-router.delete("/products/:id", verifyToken, deleteProduct);
+// Delete product (admin)
+router.delete("/products/:id", verifyToken, verifyAdmin, deleteProduct);
 
 module.exports = router;

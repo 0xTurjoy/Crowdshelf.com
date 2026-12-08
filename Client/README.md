@@ -1,11 +1,11 @@
-#  MERN E-Commerce Website
+#  CrowdShelf [MERN E-Commerce Website]
 
 A modern **E-Commerce web application** built with the **MERN Stack (MongoDB, Express, React, Node.js)**.
 Users can browse products, view details, and place orders easily.
 
 ##  Live Demo
 
-🔗 
+🔗 https://crowdshelf.shop
 
 ##  Tech Stack
 
@@ -15,4 +15,5 @@ Users can browse products, view details, and place orders easily.
 * Node.js
 * Tailwind CSS
 * TanStack Query
+* Gemini API
 
